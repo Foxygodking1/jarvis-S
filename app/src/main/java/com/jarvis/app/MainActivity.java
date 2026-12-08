@@ -46,6 +46,7 @@ public class MainActivity extends Activity {
         {"📞  Llamadas y contactos", "llama a mamá\nllama al 3001234567\nmensaje a Juan hola, ya voy", "Abre el marcador (tú tocas el botón verde) o WhatsApp con el texto listo (tú tocas Enviar). Por nombre necesita el permiso de Contactos."},
         {"🗺️  Mapas", "llévame a la Plaza de Bolívar", "Abre la ruta en tu app de mapas."},
         {"🔋  Estado", "batería  ·  qué día es  ·  qué hora es", "Te responde en voz alta si está activado."},
+        {"💬  Conversar", "gracias  ·  hola  ·  quién eres\ncuéntame un chiste\ndesactívate  ·  no hables  ·  habla", "Responde a lo básico sin IA. «Desactívate» apaga la escucha por voz (para volver a activarla enciendes el interruptor). Con la IA también responde preguntas, por ejemplo «cuánto es 15 por 12»."},
         {"✋  Parar", "para", "Cancela los deslizamientos y movimientos que estén pendientes."},
     };
 

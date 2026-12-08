@@ -17,6 +17,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.Random;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -47,6 +48,10 @@ public class Commands {
             Agent.stop();
             if (s != null) s.cancelAll();
             return "Cancelado";
+        }
+        if (o.split(" ").length <= 4) {
+            String st = smallTalk(c, o);
+            if (st != null) return st;
         }
         if (o0.startsWith("mensaje")) return mensaje(c, o0, raw);
 
@@ -182,6 +187,45 @@ public class Commands {
         }
         if (ai) return agent(c, raw);
         return "No entendí «" + raw.trim() + "». Mira la lista de comandos, o pon tu clave de Gemini en Ajustes para que entienda cualquier orden.";
+    }
+
+    private static final Random RND = new Random();
+    private static String pick(String... a) { return a[RND.nextInt(a.length)]; }
+
+    /** Charla básica sin IA. Devuelve null si no es charla. */
+    private static String smallTalk(Context c, String o) {
+        if (o.equals("desactivate") || o.equals("desactiva") || has(o, "apagate") || has(o, "duermete")
+            || has(o, "deja de escuchar") || has(o, "no me escuches")) {
+            c.stopService(new Intent(c, WakeService.class));
+            return "Listo, me desactivo. Para volver a activarme, enciende el interruptor en la app";
+        }
+        if (has(o, "no hables") || has(o, "callate") || o.equals("silencio")) {
+            Prefs.setSpeak(c, false);
+            return "Está bien, me callo. Escribe «habla» o actívalo en Ajustes para que vuelva a hablar";
+        }
+        if (o.equals("habla") || has(o, "hablame") || has(o, "puedes hablar")) {
+            Prefs.setSpeak(c, true);
+            return "Aquí estoy, ya puedo hablar";
+        }
+        if (has(o, "gracias") || has(o, "thanks")) return pick("De nada", "Con gusto", "Para eso estoy", "Un placer");
+        if (has(o, "buenos dias")) return "Buenos días, ¿en qué te ayudo?";
+        if (has(o, "buenas tardes")) return "Buenas tardes, ¿en qué te ayudo?";
+        if (has(o, "buenas noches")) return "Buenas noches, ¿en qué te ayudo?";
+        if (has(o, "hola") || has(o, "buenas") || has(o, "hey") || has(o, "hello")) return pick("Hola, ¿en qué te ayudo?", "Hola, dime", "Aquí estoy, dime");
+        if (has(o, "como estas") || has(o, "que tal") || has(o, "como andas")) return "Todo en orden y listo para ayudarte";
+        if (has(o, "quien eres") || has(o, "como te llamas") || has(o, "que eres")) return "Soy Jarvis, tu asistente en el celular";
+        if (has(o, "que puedes hacer") || o.equals("ayuda") || has(o, "ayudame")) {
+            return "Puedo abrir apps, buscar, poner música, alarmas, llamadas, mapas y, con la IA, casi cualquier cosa. En la pantalla principal tienes la lista de comandos";
+        }
+        if (has(o, "adios") || has(o, "chao") || has(o, "hasta luego") || has(o, "nos vemos")) return pick("Hasta luego", "Nos vemos", "Chao, aquí estaré");
+        if (has(o, "buen trabajo") || has(o, "bien hecho") || has(o, "genial") || has(o, "excelente")) return pick("Gracias", "Me alegra servirte", "Para eso estoy");
+        if (has(o, "chiste")) {
+            return pick("¿Qué le dice un zero a un ocho? Bonito cinturón.",
+                "¿Por qué los programadores confunden Halloween con Navidad? Porque 31 de octubre es igual a 25 de diciembre.",
+                "¿Qué hace una abeja en el gimnasio? Zumba.",
+                "Mi celular y yo tenemos mucho en común: los dos nos quedamos sin batería a la mitad del día.");
+        }
+        return null;
     }
 
     private static String agent(Context c, String raw) { return agent(c, raw, "Entendido, voy a encargarme…"); }

@@ -274,7 +274,9 @@ public class Agent {
         + "To watch a video, open the most relevant result and then finish with done. "
         + "NEVER press buttons that send, post, publish, pay, buy, delete, confirm or place calls; use ask instead and let the user do it. "
         + "Never enter passwords or personal data. If the screen did not change after an action, try something different; "
-        + "do not repeat a failing action more than twice. Finish with done as soon as the goal is visibly achieved.";
+        + "do not repeat a failing action more than twice. Finish with done as soon as the goal is visibly achieved. "
+        + "If the goal is only a question or conversation that needs no phone action (math, facts, advice, translations), "
+        + "do not touch the phone: reply immediately with done and put the whole answer in say (short, in Spanish).";
 
     private static JSONObject ask(Context c, String goal, String pkg, String screen,
                                   List<String> hist, String img, String apps) throws ApiError {
