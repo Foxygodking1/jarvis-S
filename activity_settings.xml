@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:scrollbars="none">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="20dp">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="16dp">
+        <TextView android:id="@+id/btnBack" style="@style/BtnGhost" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="← Volver"/>
+        <TextView style="@style/TxtTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginLeft="16dp" android:text="AJUSTES"/>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:background="@drawable/bg_card" android:padding="16dp"
+        android:layout_marginBottom="12dp">
+        <TextView style="@style/TxtSection" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Cerebro (IA)"/>
+        <TextView style="@style/TxtMuted" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="1) Entra a aistudio.google.com/apikey con tu cuenta de Google. 2) Toca «Crear clave de API». 3) Cópiala y pégala aquí."/>
+        <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="Clave de Gemini"/>
+        <EditText android:id="@+id/etKey" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:background="@drawable/bg_input" android:padding="14dp"
+            android:textColor="@color/text" android:textColorHint="@color/muted" android:hint="AIza..."
+            android:singleLine="true" android:inputType="textPassword"/>
+        <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="Modelo"/>
+        <EditText android:id="@+id/etModel" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:background="@drawable/bg_input" android:padding="14dp"
+            android:textColor="@color/text" android:textColorHint="@color/muted" android:hint="gemini-3.5-flash-lite"
+            android:singleLine="true" android:inputType="text"/>
+        <TextView style="@style/TxtMuted" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Si da error de modelo o de límite, prueba otro nombre (por ejemplo gemini-3.8-flash). Privacidad: cuando le das una orden compleja, Jarvis envía a Google el texto y una captura de lo que hay en pantalla. Si el plan gratis aplica o no a tu cuenta lo decide Google, y con el plan gratis Google puede usar esos datos para mejorar sus productos. No lo uses con apps privadas o de bancos."/>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:background="@drawable/bg_card" android:padding="16dp"
+        android:layout_marginBottom="12dp">
+        <TextView style="@style/TxtSection" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Voz"/>
+        <Switch android:id="@+id/swSpeak" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:text="Jarvis responde hablando" android:textColor="@color/text"/>
+        <Switch android:id="@+id/swSaver" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:text="Ahorrar batería: escuchar solo con la pantalla encendida" android:textColor="@color/text"/>
+        <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Si lo apagas, Jarvis escucha también con la pantalla apagada, pero gasta bastante más batería y datos."/>
+        <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:text="Idioma (voz y reconocimiento)"/>
+        <Spinner android:id="@+id/spLang" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:text="Palabra de activación"/>
+        <EditText android:id="@+id/etWake" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:background="@drawable/bg_input" android:padding="14dp"
+            android:textColor="@color/text" android:textColorHint="@color/muted" android:hint="jarvis"
+            android:singleLine="true" android:inputType="text"/>
+        <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Si no te entiende bien, prueba otra palabra más larga. Se aplica al momento."/>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:background="@drawable/bg_card" android:padding="16dp"
+        android:layout_marginBottom="12dp">
+        <TextView style="@style/TxtSection" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Scroll"/>
+        <TextView android:id="@+id/tvScrollCount" style="@style/TxtBody" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="10dp"/>
+        <SeekBar android:id="@+id/sbScrollCount" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/tvScrollSecs" style="@style/TxtBody" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="10dp"/>
+        <SeekBar android:id="@+id/sbScrollSecs" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:background="@drawable/bg_card" android:padding="16dp"
+        android:layout_marginBottom="12dp">
+        <TextView style="@style/TxtSection" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Joystick del juego"/>
+        <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Marca dónde está el centro del joystick virtual de tu juego, en % de la pantalla (horizontal desde la izquierda, vertical desde arriba)."/>
+        <TextView android:id="@+id/tvJoyX" style="@style/TxtBody" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="10dp"/>
+        <SeekBar android:id="@+id/sbJoyX" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/tvJoyY" style="@style/TxtBody" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="10dp"/>
+        <SeekBar android:id="@+id/sbJoyY" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/btnTestJoy" style="@style/BtnGhost" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="14dp"
+            android:text="Probar: «adelante» en 5 s"/>
+    </LinearLayout>
+</LinearLayout>
+</ScrollView>
